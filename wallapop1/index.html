@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f9; padding: 20px; color: #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #666; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        .btn { width: 100%; padding: 15px; background: #3dd2ba; color: white; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="form-group">
+        <label>Язык</label>
+        <select id="lang"><option value="es">Испанский</option><option value="en">Английский</option></select>
+    </div>
+    <div class="form-group"><label>Ссылка</label><input type="text" id="link" value="https://wallapop.com/item/1"></div>
+    <div class="form-group"><label>Дата</label><input type="text" id="date" value="25 de Mayo de 2024"></div>
+    <div class="form-group"><label>Товар</label><input type="text" id="product"></div>
+    <div class="form-group"><label>Цена товара</label><input type="text" id="price" placeholder="449,00"></div>
+    <div class="form-group"><label>Цена доставки</label><input type="text" id="delivery" value="6,50"></div>
+    <div class="form-group"><label>Имя получателя</label><input type="text" id="name"></div>
+    <div class="form-group"><label>Адрес</label><textarea id="address"></textarea></div>
+    <div class="form-group"><label>Телефон</label><input type="text" id="phone"></div>
+    
+    <button class="btn" onclick="sendToBot()">ГЕНЕРИРОВАТЬ PDF</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        function sendToBot() {
+            const data = {
+                platform: "wallapop1", // Для второго файла измени на wallapop2
+                lang: document.getElementById('lang').value,
+                link: document.getElementById('link').value,
+                date: document.getElementById('date').value,
+                product: document.getElementById('product').value,
+                price: document.getElementById('price').value,
+                delivery: document.getElementById('delivery').value,
+                name: document.getElementById('name').value,
+                address: document.getElementById('address').value,
+                phone: document.getElementById('phone').value
+            };
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
